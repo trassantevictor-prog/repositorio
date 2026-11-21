@@ -1,0 +1,1294 @@
+/* ============================================================
+   src/styles/global.css
+   O QUE FAZ: Define TODO o sistema visual do site em CSS puro:
+   variáveis de cor (do DESIGN.md), tipografia e classes reutilizáveis.
+
+   CONCEITO: variáveis CSS (--nome). Em vez de escrever a cor
+   dourada #d4af37 dezenas de vezes no código, criamos UMA
+   variável --primary. Se amanhã a marca trocar de cor, mudamos
+   só aqui. Isso é o equivalente CSS do "Single Source of Truth"
+   (única fonte de verdade) das boas práticas de clean code.
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   1. VARIÁVEIS — o "tema" inteiro do site em um lugar só
+   ------------------------------------------------------------ */
+:root {
+  /* Superfícies (tons de preto/grafite do design "Luxury Noir") */
+  --color-background: #131314; /* fundo geral */
+  --color-surface-lowest: #0e0e0f; /* header, hero */
+  --color-surface-low: #1c1b1c; /* faixas de credibilidade */
+  --color-surface: #201f20; /* cards */
+  --color-surface-high: #2a2a2b; /* cards no hover, bordas internas */
+  --color-surface-highest: #353436;
+
+  /* Textos */
+  --color-on-surface: #e5e2e3; /* texto principal (quase branco) */
+  --color-on-surface-variant: #d0c5af; /* texto secundário (prata) */
+
+  /* Cor de destaque (ouro nobre) */
+  --color-primary: #f2ca50;
+  --color-primary-container: #d4af37;
+  --color-on-primary: #3c2f00;
+
+  /* Verde RESERVADO só para o botão do WhatsApp (regra do design) */
+  --color-tertiary: #47ea7a;
+  --color-tertiary-container: #18cd61;
+  --color-on-tertiary-container: #005021;
+
+  /* Bordas finas douradas (hairlines) */
+  --border-hairline: rgba(212, 175, 55, 0.25);
+
+  /* Pilhas de fontes (fallback caso o Google Fonts falhe) */
+  --font-title: "Oswald", sans-serif;
+  --font-label: "Barlow Condensed", sans-serif;
+  --font-body: "Inter", sans-serif;
+
+  /* Container central máximo de 1200px + margem lateral */
+  --container-max: 1200px;
+  --margin-page: 2rem;
+
+  /* ALTURA DO CABEÇALHO FIXO (única fonte de verdade).
+     É usada no header, no hero e no scroll-padding abaixo.
+     Para mudar o tamanho do cabeçalho, altere só este valor. */
+  --header-height: 64px;
+}
+
+/* ------------------------------------------------------------
+   2. RESET BÁSICO — remove estilos padrão diferentes entre
+   navegadores, para o site ficar idêntico em todos.
+   ------------------------------------------------------------ */
+* {
+  /* "border-box" faz width incluir padding e borda.
+     Sem isso, um card de 300px com padding vira 340px e quebra o layout. */
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  /* CORREÇÃO: quando o menu rola até uma seção, deixa uma folga
+     no topo igual à altura do header fixo (+16px de respiro).
+     Sem isso, o título da seção ficava escondido atrás do header. */
+  scroll-padding-top: calc(var(--header-height) + 16px);
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-on-surface);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  /* Remove a barra de rolagem horizontal causada por
+     elementos maiores que a tela (scroll lateral feio) */
+  overflow-x: hidden;
+}
+
+/* ------------------------------------------------------------
+   3. TIPOGRAFIA — tamanhos seguindo o DESIGN.md.
+   "uppercase" + "letter-spacing" dão o ar de briefing militar.
+   ------------------------------------------------------------ */
+.title-hero {
+  font-family: var(--font-title);
+  font-size: 64px;
+  line-height: 72px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.title-section {
+  font-family: var(--font-title);
+  font-size: 48px;
+  line-height: 56px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.title-card {
+  font-family: var(--font-title);
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+/* Rótulos em caixa alta com tracking largo (ex.: "01 / OPERAÇÃO") */
+.label {
+  font-family: var(--font-label);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  line-height: 18px;
+  text-transform: uppercase;
+}
+
+/* Números grandes dourados (01, 02, 03...) */
+.number-accent {
+  font-family: var(--font-label);
+  font-size: 56px;
+  font-weight: 700;
+  line-height: 56px;
+  letter-spacing: 0.05em;
+  color: var(--color-primary);
+}
+
+.text-lg {
+  font-size: 18px;
+  line-height: 28px;
+}
+
+.text-variant {
+  /* Classe utilitária para o texto secundário prateado */
+  color: var(--color-on-surface-variant);
+}
+
+.text-primary-color {
+  color: var(--color-primary);
+}
+
+/* ------------------------------------------------------------
+   4. LAYOUT UTILITÁRIO — container central e seções.
+   Clean code: classes pequenas com UMA função (Single Responsibility).
+   ------------------------------------------------------------ */
+.container {
+  max-width: var(--container-max);
+  margin-inline: auto; /* centraliza horizontalmente */
+  padding-inline: var(--margin-page);
+}
+
+.section {
+  /* espaçamento vertical entre seções (equivale ao gap-24 do design) */
+  padding-block: 3rem;
+}
+
+.section-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 2.5rem;
+}
+
+/* ------------------------------------------------------------
+   5. BOTÕES — as 3 variantes do design system
+   ------------------------------------------------------------ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.5rem;
+  font-family: var(--font-label);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none; /* tira o sublinhado de links <a> */
+  cursor: pointer;
+  border: none;
+  /* Transição suave no hover (0.2s de fade em cores/tamanhos) */
+  transition: all 0.2s ease;
+}
+
+/* Botão primário: fundo dourado */
+.btn-primary {
+  background-color: var(--color-primary-container);
+  color: var(--color-on-primary);
+  box-shadow: 0 16px 32px -8px rgba(0, 0, 0, 0.85);
+}
+
+/* Pseudo-classe :hover = quando o mouse passa por cima */
+.btn-primary:hover {
+  background-color: var(--color-primary);
+}
+
+/* Botão secundário (fantasma): transparente com borda */
+.btn-secondary {
+  background-color: rgba(32, 31, 32, 0.85);
+  color: var(--color-on-surface);
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-surface-high);
+}
+
+/* Link "dourado com seta" (Pedir orçamento, Conheça nossa história) */
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-family: var(--font-label);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--color-primary);
+  transition: color 0.2s ease;
+}
+
+.link-arrow:hover {
+  color: #ffe088; /* tom mais claro de dourado ao passar o mouse */
+}
+
+/* ------------------------------------------------------------
+   6. CARDS genéricos (serviços, pilares, diferenciais)
+   ------------------------------------------------------------ */
+.card {
+  background-color: var(--color-surface-low);
+  border: 1px solid var(--border-hairline);
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  /* Sombra profunda e difusa (única sombra permitida pelo design) */
+  box-shadow: 0 16px 32px -8px rgba(0, 0, 0, 0.85);
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  background-color: var(--color-surface);
+}
+
+/* Ícone dentro do card: quadrado grafite com ícone dourado */
+.card-icon {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 0.5rem;
+  background-color: var(--color-surface-highest);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-primary);
+  font-size: 26px;
+}
+
+/* ------------------------------------------------------------
+   7. GRIDS RESPONSIVOS (sem framework: grid + media queries)
+   "auto-fit" cria quantas colunas couberem, com no mínimo 280px.
+   Em telas pequenas tudo vira 1 coluna automaticamente.
+   ------------------------------------------------------------ */
+.grid {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+/* Ícones Material Symbols: herdam a cor do pai via "inherit" */
+.material-symbols-outlined {
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+}
+
+/* ------------------------------------------------------------
+   8. RESPONSIVIDADE — em telas pequenas, reduzimos a tipografia
+   (display-hero-mobile: 38px, conforme o DESIGN.md)
+   ------------------------------------------------------------ */
+@media (max-width: 768px) {
+  .title-hero {
+    font-size: 38px;
+    line-height: 46px;
+  }
+
+  .title-section {
+    font-size: 32px;
+    line-height: 40px;
+  }
+
+  :root {
+    --margin-page: 1rem;
+    /* Cabeçalho ainda mais compacto no celular */
+    --header-height: 56px;
+  }
+}
+
+
+/* ============================================================
+   9. CLASSES AUXILIARES DE TEXTO
+   ============================================================ */
+.text-sm {
+  font-size: 14px;
+  line-height: 20px;
+}
+
+/* Botão-que-parece-link (o "Conheça nossa história"): remove o
+   visual padrão de botão do navegador */
+.link-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  align-self: flex-start;
+}
+
+/* ============================================================
+   10. HEADER (cabeçalho fixo)
+   CORREÇÃO: altura reduzida de 80px para 64px (56px no celular),
+   logo menor e botão mais compacto.
+   ============================================================ */
+.header {
+  position: fixed; /* gruda no topo mesmo rolando a página */
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50; /* fica POR CIMA do conteúdo */
+  background-color: rgba(14, 14, 15, 0.9); /* quase opaco, com transparência */
+  backdrop-filter: blur(12px); /* desfoca o fundo atrás do header (efeito vidro) */
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.header-inner {
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: var(--margin-page);
+  height: var(--header-height); /* vem da variável lá do :root */
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* marca à esquerda, botão à direita */
+  gap: 1.5rem;
+}
+
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.header-logo {
+  height: 40px;
+  width: auto;
+}
+
+.header-name {
+  font-size: 16px;
+  text-transform: uppercase;
+  white-space: nowrap; /* no desktop, o nome fica em uma linha só */
+}
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+/* Botão "Pedir orçamento" do cabeçalho: menor que os botões do corpo
+   da página, mas com altura mínima de 44px (área de toque no celular) */
+.header .btn {
+  padding: 0.5rem 1rem;
+  font-size: 13px;
+  min-height: 44px;
+}
+
+/* Links do menu (classe base combinada com .label do tema) */
+.nav-link {
+  color: var(--color-on-surface-variant);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.nav-link:hover {
+  color: var(--color-on-surface); /* clareia ao passar o mouse */
+}
+
+/* Link da página ATIVA (recebe esta classe via lógica no React) */
+.nav-link-active {
+  color: var(--color-primary);
+}
+
+/* Em telas pequenas, escondemos o menu (versão mobile com menu
+   hambúrguer ficaria para um próximo passo dos estudos) */
+@media (max-width: 900px) {
+  .header-nav {
+    display: none;
+  }
+}
+
+/* Celular: marca e botão precisam caber juntos em 390px.
+   O nome da empresa passa a quebrar em 2 linhas e o botão encolhe. */
+@media (max-width: 600px) {
+  .header-inner {
+    gap: 0.75rem;
+  }
+
+  .header-brand {
+    gap: 0.5rem;
+  }
+
+  .header-logo {
+    height: 36px;
+  }
+
+  .header-name {
+    font-size: 13px;
+    line-height: 1.15;
+    max-width: 120px;
+    white-space: normal; /* permite quebrar em 2 linhas */
+  }
+
+  .header .btn {
+    padding: 0.5rem 0.75rem;
+    font-size: 12px;
+  }
+}
+
+/* ============================================================
+   11. HERO (seção de abertura com foto de fundo)
+   CORREÇÃO: conteúdo todo centralizado (título, slogan, texto e
+   botões) e selo "Empresa legalizada" ao lado dos botões.
+   ============================================================ */
+.hero {
+  position: relative;
+  min-height: 90vh; /* 90% da altura da tela */
+  display: flex;
+  align-items: center;
+  background-color: var(--color-surface-lowest);
+  background-size: cover; /* cobre toda a área */
+  background-position: center;
+  /* "sobe" por baixo do header fixo (usa a mesma variável do header,
+     então os dois sempre combinam) */
+  margin-top: calc(var(--header-height) * -1);
+  padding-top: var(--header-height);
+}
+
+/* Camada escura sobre a foto, garantindo contraste do texto branco.
+   Como o texto agora é centralizado, o escurecimento é uniforme
+   (antes era só da esquerda para a direita). */
+.hero-overlay {
+  position: absolute;
+  inset: 0; /* top/right/bottom/left = 0 */
+  background: linear-gradient(
+    to bottom,
+    rgba(14, 14, 15, 0.8),
+    rgba(14, 14, 15, 0.7) 50%,
+    rgba(14, 14, 15, 0.92)
+  );
+}
+
+/* Conteúdo do hero fica ACIMA da camada escura (z-index) e
+   centralizado na horizontal */
+.hero-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* centraliza cada item na horizontal */
+  text-align: center; /* centraliza o texto das linhas */
+  gap: 1.5rem;
+  padding-block: 4rem 5rem;
+}
+
+/* Selo "Empresa legalizada": caixa escura translúcida */
+.hero-badge {
+  display: inline-flex; /* caixa ajusta ao tamanho do conteúdo */
+  align-items: center;
+  gap: 0.5rem;
+  width: fit-content;
+  background-color: rgba(32, 31, 32, 0.9);
+  backdrop-filter: blur(8px);
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  color: var(--color-primary);
+}
+
+/* Bolinha verde pulsante de status (única exceção de verde fora
+   do botão do WhatsApp, vinda do design original) */
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--color-tertiary);
+  animation: pulse 1.5s infinite; /* pisca suavemente (keyframes abaixo) */
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+.hero-slogan {
+  font-size: 24px;
+}
+
+.hero-description {
+  max-width: 640px; /* limita a largura do parágrafo (legibilidade) */
+  margin-inline: auto; /* e centraliza o bloco */
+}
+
+/* Linha com: botão WhatsApp + "Ver serviços" + selo */
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap; /* quebra linha em telas pequenas */
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* Celular: botões ocupam a largura toda (fácil de tocar) e o selo
+   fica centralizado embaixo deles */
+@media (max-width: 600px) {
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .hero-actions .hero-badge {
+    align-self: center;
+  }
+}
+
+/* ============================================================
+   12. FAIXA DE CREDIBILIDADE
+   ============================================================ */
+.credibility {
+  position: relative;
+  z-index: 10; /* passa POR CIMA da borda inferior do hero */
+  margin-top: -3rem; /* "sobe" o card sobre o hero */
+}
+
+.credibility-bar {
+  background-color: var(--color-surface-low);
+  border: 1px solid var(--border-hairline);
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  box-shadow: 0 16px 32px -8px rgba(0, 0, 0, 0.85);
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+}
+
+.credibility-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* ============================================================
+   13. SEÇÃO SOBRE (texto + foto lado a lado)
+   ============================================================ */
+.about-grid {
+  display: grid;
+  gap: 2.5rem;
+  /* 2 colunas em telas grandes; 1 coluna em pequenas (automático) */
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  align-items: center;
+}
+
+.about-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.about-quote {
+  background-color: var(--color-surface-low);
+  border: 1px solid var(--border-hairline);
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+}
+
+.about-photo {
+  border-radius: 0.75rem;
+  overflow: hidden; /* a foto respeita o arredondamento dos cantos */
+  border: 1px solid var(--border-hairline);
+  box-shadow: 0 16px 32px -8px rgba(0, 0, 0, 0.85);
+}
+
+.about-photo img {
+  display: block; /* remove espaço fantasma embaixo da imagem */
+  width: 100%;
+  height: 420px;
+  object-fit: cover; /* corta a foto sem distorcer */
+}
+
+/* Moldura dourada dupla (página Sobre): borda interna simulada
+   com box-shadow inset */
+.about-photo-framed {
+  box-shadow:
+    inset 0 0 0 1px rgba(212, 175, 55, 0.3),
+    0 16px 32px -8px rgba(0, 0, 0, 0.85);
+}
+
+/* Espaço extra abaixo de títulos de seção que usam rótulo solto */
+.section-title-spaced {
+  margin-top: 0.5rem;
+  margin-bottom: 2.5rem;
+}
+
+/* Subtítulo logo abaixo do título de seção */
+.section-subtitle {
+  margin-top: -1.5rem; /* aproxima do título acima */
+  margin-bottom: 2.5rem;
+}
+
+/* ============================================================
+   14. CARDS ESPECÍFICOS (pilares, eventos, pilares institucionais)
+   ============================================================ */
+.card-pillar {
+  gap: 0.5rem;
+}
+
+/* Card de evento: foto em cima, texto embaixo, sem padding interno */
+.card-event {
+  padding: 0;
+  overflow: hidden;
+}
+
+.card-event-image {
+  height: 260px;
+  overflow: hidden;
+}
+
+.card-event-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease; /* prepara o zoom suave do hover */
+}
+
+/* Zoom na foto quando o mouse passa sobre o card (efeito do design) */
+.card-event:hover .card-event-image img {
+  transform: scale(1.05);
+}
+
+.card-event-caption {
+  padding: 1rem 1.5rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+/* Cabeçalho do card institucional: nome à esquerda, número à direita */
+.card-pillar-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+
+/* Número grande em tom apagado que acende no hover */
+.card-pillar-number {
+  font-size: 40px;
+  line-height: 40px;
+  opacity: 0.35;
+  transition: opacity 0.3s ease;
+}
+
+.card:hover .card-pillar-number {
+  opacity: 1;
+}
+
+/* Barrinha dourada que cresce no hover (detalhe do design) */
+.card-pillar-bar {
+  width: 2rem;
+  height: 4px;
+  border-radius: 2px;
+  background-color: var(--color-primary);
+  opacity: 0.4;
+  margin-top: auto; /* gruda no rodapé do card (flex) */
+  transition: all 0.3s ease;
+}
+
+.card:hover .card-pillar-bar {
+  width: 4rem;
+  opacity: 1;
+}
+
+/* Faixa com fundo levemente diferente (alternância de seções) */
+.section-alt-bg {
+  background-color: var(--color-surface-lowest);
+}
+
+/* ============================================================
+   15. FAIXA DO LIVRO
+   ============================================================ */
+.book-banner {
+  background-color: var(--color-surface-low);
+  border: 1px solid var(--border-hairline);
+  border-radius: 0.75rem;
+  padding: 2.5rem;
+  box-shadow: 0 16px 32px -8px rgba(0, 0, 0, 0.85);
+  display: flex;
+  flex-wrap: wrap; /* empilha em telas pequenas */
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.book-icon {
+  width: 80px;
+  height: 112px;
+  border-radius: 0.5rem;
+  background-color: var(--color-surface-high);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  color: var(--color-primary);
+  flex-shrink: 0; /* nunca encolhe */
+}
+
+.book-text {
+  flex: 1; /* ocupa todo o espaço disponível entre ícone e botão */
+  min-width: 260px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* ============================================================
+   16. CTA FINAL (faixa de conversão)
+   ============================================================ */
+.final-cta {
+  background-color: var(--color-surface-lowest);
+  border: 1px solid var(--border-hairline);
+  border-radius: 0.75rem;
+  padding: 2.5rem;
+  box-shadow: 0 16px 32px -8px rgba(0, 0, 0, 0.85);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+/* ============================================================
+   17. BOTÃO FLUTUANTE DO WHATSAPP
+   ============================================================ */
+.whatsapp-fab {
+  position: fixed; /* gruda na tela, independente do scroll */
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 60;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%; /* círculo perfeito (regra do design) */
+  background-color: var(--color-tertiary-container);
+  color: var(--color-on-tertiary-container);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.7);
+  transition: all 0.2s ease;
+}
+
+.whatsapp-fab:hover {
+  background-color: var(--color-tertiary);
+  transform: translateY(-2px); /* leve "levantada" no hover */
+}
+
+/* ============================================================
+   18. RODAPÉ
+   ============================================================ */
+.footer {
+  background-color: var(--color-surface-lowest);
+  border-top: 1px solid var(--border-hairline);
+  padding-block: 2.5rem;
+}
+
+.footer-grid {
+  display: grid;
+  gap: 2.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+.footer-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.footer-link {
+  color: var(--color-on-surface-variant);
+  text-decoration: none;
+  font-size: 14px;
+  transition: color 0.2s ease;
+}
+
+.footer-link:hover {
+  color: var(--color-on-surface);
+}
+
+/* ============================================================
+   19. PÁGINA "SOBRE NÓS": cabeçalho interno, filosofia e números
+   ============================================================ */
+.page-header {
+  background-color: var(--color-surface-lowest);
+  padding-block: 3rem;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.breadcrumb {
+  margin-bottom: 1.5rem;
+}
+
+.breadcrumb-sep {
+  margin-inline: 0.5rem;
+  color: var(--color-on-surface-variant);
+}
+
+.page-header .hero-badge {
+  margin-bottom: 1.5rem;
+}
+
+.page-header p {
+  margin-top: 1rem;
+  max-width: 720px;
+}
+
+/* Linha de 3 indicadores numéricos */
+.stats-row {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 1rem;
+}
+
+.stat-card {
+  align-items: center;
+  text-align: center;
+  gap: 0.5rem;
+}
+
+.stat-card .number-accent {
+  font-size: 40px;
+  line-height: 44px;
+}
+
+/* Seção da filosofia com fundo levemente diferente */
+.philosophy-section {
+  background-color: var(--color-surface-lowest);
+}
+
+/* Card central da citação */
+.philosophy-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: 1rem;
+  padding: 3rem;
+  box-shadow: 0 16px 32px -8px rgba(0, 0, 0, 0.85);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.5rem;
+}
+
+.philosophy-quote {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-block: 1rem;
+}
+
+/* Aspas douradas grandes */
+.philosophy-mark {
+  font-family: var(--font-title);
+  font-size: 56px;
+  line-height: 1;
+  color: var(--color-primary);
+}
+
+.philosophy-text {
+  font-family: var(--font-title);
+  font-size: 32px;
+  line-height: 40px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.philosophy-description {
+  max-width: 768px;
+}
+
+/* Selos institucionais (badges escuros com ícone) */
+.philosophy-seals {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.seal {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  background-color: var(--color-surface-high);
+  color: var(--color-on-surface);
+  font-family: var(--font-label);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.seal .material-symbols-outlined {
+  color: var(--color-primary);
+}
+/* ============================================================
+   20. MENU MOBILE (hambúrguer)
+   ============================================================ */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Botão hambúrguer: escondido no computador */
+.menu-toggle {
+  display: none;
+  width: 44px;
+  height: 44px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  background: transparent;
+  border: 1px solid var(--border-hairline);
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+
+.menu-toggle-bar {
+  display: block;
+  width: 22px;
+  height: 2px;
+  border-radius: 1px;
+  background-color: var(--color-primary);
+  transition: transform 0.25s ease, opacity 0.2s ease;
+}
+
+/* Menu aberto: as 3 barras viram um X */
+.menu-toggle-open .menu-toggle-bar:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.menu-toggle-open .menu-toggle-bar:nth-child(2) {
+  opacity: 0;
+}
+.menu-toggle-open .menu-toggle-bar:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Menu em tela cheia, logo abaixo do cabeçalho */
+.mobile-menu {
+  position: fixed;
+  top: var(--header-height);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 70; /* acima do botão flutuante do WhatsApp */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 2rem 1rem;
+  overflow-y: auto;
+  background-color: rgba(14, 14, 15, 0.98);
+  animation: menu-entrada 0.25s ease;
+}
+
+@keyframes menu-entrada {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.mobile-menu-link {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  font-family: var(--font-title);
+  font-size: 28px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--color-on-surface);
+}
+
+.mobile-menu-link-active {
+  color: var(--color-primary);
+}
+
+.mobile-menu .btn {
+  margin-top: 1rem;
+}
+
+/* Anel dourado de foco (acessibilidade) */
+.nav-link:focus-visible,
+.mobile-menu-link:focus-visible,
+.menu-toggle:focus-visible,
+.header .btn:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+/* Abaixo de 900px o hambúrguer aparece (o menu do computador já some) */
+@media (max-width: 900px) {
+  .menu-toggle {
+    display: inline-flex;
+  }
+}
+
+/* No computador o menu do celular nunca aparece */
+@media (min-width: 901px) {
+  .mobile-menu {
+    display: none;
+  }
+}
+
+/* Celular: o botão de orçamento vira só o ícone (logo + ícone + hambúrguer) */
+@media (max-width: 600px) {
+  .header .btn {
+    width: 44px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .header .btn-label {
+    display: none;
+  }
+}
+/* ============================================================
+   21. AJUSTES DAS IMAGENS: logo de fundo, eventos e rodapé
+   ============================================================ */
+
+/* Logo de fundo da página (marca d'água).
+   Fica POR CIMA do conteúdo, mas sem bloquear cliques, para não
+   ser escondida pelos fundos das seções. mix-blend-mode: screen
+   faz o preto da imagem sumir, sobrando só o dourado.
+   Aumente o opacity (0.12) se estiver fraca; diminua (0.05) se atrapalhar. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url("/images/logo3.jpg") center / min(70vw, 640px) no-repeat;
+  opacity: 0.08;
+  mix-blend-mode: screen;
+}
+
+/* Cards de evento: as logos aparecem inteiras (sem cortar as asas
+   nem o texto), e na foto da dupla o corte preserva os rostos */
+.card-event-image img[src$="/logo1.jpg"],
+.card-event-image img[src$="/logo3.jpg"] {
+  object-fit: contain;
+  background-color: #000;
+}
+
+.card-event-image img[src$="/logodupla.jpg"] {
+  object-position: center 18%;
+}
+
+/* Logo do rodapé: tamanho fixo e proporcional (antes saía espremida) */
+.footer img {
+  display: block;
+  width: 112px !important;
+  height: auto !important;
+  object-fit: contain;
+  border-radius: 0.75rem;
+}
+/* ============================================================
+   22. CAPA SÓ COM A LOGO (sem a foto da equipe)
+   ============================================================ */
+.hero {
+  background-size: contain; /* logo inteira, sem cortar */
+  background-repeat: no-repeat;
+  background-position: center;
+  /* Posiciona a logo só na área útil da capa: abaixo do cabeçalho
+     (padding-top) e acima da faixa de credibilidade (padding-bottom) */
+  background-origin: content-box;
+  padding-bottom: 3rem;
+  /* "lighten" troca o preto do JPG pela cor de fundo da capa,
+     então não aparece um quadrado preto em volta da logo */
+  background-blend-mode: lighten;
+}
+
+/* Escurecimento por cima da logo, para o texto continuar legível.
+   Números menores = logo mais visível. */
+.hero-overlay {
+  background: linear-gradient(
+    to bottom,
+    rgba(14, 14, 15, 0.6),
+    rgba(14, 14, 15, 0.7) 55%,
+    rgba(14, 14, 15, 0.92)
+  );
+}
+/* ============================================================
+   22. SEÇÃO DOS 7 PILARES (imagens em cards) + LIVRO
+   ============================================================ */
+.pillars-grid {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: start;
+}
+
+.pillar-card {
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--border-hairline);
+  border-radius: 0.75rem;
+  background-color: var(--color-surface-low);
+  box-shadow: 0 16px 32px -8px rgba(0, 0, 0, 0.85);
+  cursor: zoom-in;
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.pillar-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.pillar-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--color-primary-container);
+}
+
+.pillar-card:focus-visible,
+.pillar-book-image:focus-visible,
+.lightbox-close:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+/* Livro: ocupa as 2 colunas que sobram na última linha */
+.pillar-book {
+  grid-column: span 2;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  border: 1px solid var(--border-hairline);
+  border-radius: 0.75rem;
+  background-color: var(--color-surface-low);
+  box-shadow: 0 16px 32px -8px rgba(0, 0, 0, 0.85);
+}
+
+.pillar-book-image {
+  flex: 0 0 45%;
+  display: block;
+  overflow: hidden;
+  border-radius: 0.5rem;
+}
+
+.pillar-book-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.pillar-book-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+/* Imagem ampliada (tela cheia) */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 80; /* acima do cabeçalho e do menu do celular */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background-color: rgba(0, 0, 0, 0.92);
+  cursor: zoom-out;
+  animation: menu-entrada 0.2s ease;
+}
+
+.lightbox img {
+  max-width: 100%;
+  max-height: 92vh;
+  width: auto;
+  height: auto;
+  border-radius: 0.5rem;
+  cursor: default;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--border-hairline);
+  background-color: var(--color-surface);
+  color: var(--color-primary);
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* Tablet e celular: vira carrossel horizontal com encaixe */
+@keyframes menu-entrada {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .pillars-grid {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    /* encosta o carrossel nas bordas da tela */
+    margin-inline: calc(var(--margin-page) * -1);
+    padding: 0 var(--margin-page) 1rem;
+  }
+
+  .pillar-card,
+  .pillar-book {
+    flex: 0 0 min(80%, 340px);
+    scroll-snap-align: center;
+  }
+
+  .pillar-book {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .pillar-book-image {
+    flex: none;
+  }
+}
