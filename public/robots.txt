@@ -1,4 +1,3 @@
-public/robots.txt
 # O QUE FAZ: cartão de visitas para os robôs do Google.
 # User-agent: *  -> vale para TODOS os robôs de busca.
 # Allow: /       -> podem rastrear o site inteiro.
