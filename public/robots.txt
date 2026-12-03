@@ -1,0 +1,10 @@
+public/robots.txt
+# O QUE FAZ: cartão de visitas para os robôs do Google.
+# User-agent: *  -> vale para TODOS os robôs de busca.
+# Allow: /       -> podem rastrear o site inteiro.
+# A última linha entrega o mapa do site de bandeja.
+
+User-agent: *
+Allow: /
+
+Sitemap: https://cadman-seguranca.netlify.app/sitemap.xml

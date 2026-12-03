@@ -19,6 +19,7 @@
 import Icon from "../components/Icon";
 import FinalCTA from "../components/FinalCTA";
 import { PILARES_INSTITUCIONAIS, DIFERENCIAIS } from "../data/content";
+import useSEO from "../hooks/useSEO"; // <<< NOVO: hook de SEO
 
 // ------------------------------------------------------------
 // SEÇÃO 1: TRAJETÓRIA — história da empresa + foto + números
@@ -118,6 +119,16 @@ function PhilosophySection() {
 // COMPONENTE PRINCIPAL: AboutPage
 // ------------------------------------------------------------
 export default function AboutPage() {
+  // <<< NOVO: SEO da página "Sobre". O hook fica DENTRO do
+  // componente (Regras dos Hooks), antes do return. Quando o
+  // usuário cai nesta página, título e descrição do <head>
+  // trocam para os valores abaixo.
+  useSEO({
+    title: "Sobre a CADMAN — Gestão & Serviços",
+    description:
+      "Conheça a CADMAN Gestão & Serviços, empresa de segurança privada e serviços para eventos em Porto Alegre/RS.",
+  });
+
   return (
     <main>
       {/* Cabeçalho interno da página com breadcrumb e título grande */}

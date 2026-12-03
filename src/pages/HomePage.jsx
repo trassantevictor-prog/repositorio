@@ -21,10 +21,20 @@ import ServicesSection from "../components/ServicesSection";
 import PillarsSection from "../components/PillarsSection";
 import EventsSection from "../components/EventsSection";
 import FinalCTA from "../components/FinalCTA";
+import useSEO from "../hooks/useSEO";
 
 // Recebe "aoNavegar" do App para repassar à AboutSection
 // (o botão "Conheça nossa história" usa essa função).
 export default function HomePage({ aoNavegar }) {
+  // SEO da página inicial: roda DENTRO do componente (Regras dos
+  // Hooks). Sempre que esta página montar, título e descrição
+  // do <head> são atualizados para os valores abaixo.
+  useSEO({
+    title: "CADMAN — Segurança para Eventos em Porto Alegre",
+    description:
+      "Segurança privada e serviços para eventos em Porto Alegre/RS. Peça um orçamento à CADMAN pelo WhatsApp.",
+  });
+
   return (
     // <main> é a tag semântica para o conteúdo principal da página.
     // O Header fica FORA (ele é global, no App).

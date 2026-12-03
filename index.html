@@ -20,8 +20,98 @@
     <!-- Meta tag de responsividade: a página se adapta a celulares -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <!-- Título que aparece na aba do navegador -->
-    <title>CADMAN Gestão &amp; Serviços — Segurança Executiva</title>
+    <!-- ===== SEO PRINCIPAL =====
+         CONCEITO: <title> é o TÍTULO AZUL clicável no Google.
+         Ideal: 50-60 caracteres, palavra-chave + cidade primeiro. -->
+    <title>CADMAN — Segurança para Eventos e Executiva em Porto Alegre</title>
+
+    <!-- CONCEITO: a meta description é o TEXTO CINZA abaixo do título
+         no Google. Não muda o ranking direto, mas convence ao clique.
+         Content com os serviços REAIS da CADMAN (dados das capturas). -->
+    <meta
+      name="description"
+      content="CADMAN Gestão & Serviços: segurança privada e serviços para eventos em Porto Alegre/RS — portaria, recepção, bartender, garçom e mais. Orçamento pelo WhatsApp."
+    />
+
+    <!-- index = pode aparecer nos resultados | follow = pode seguir os links -->
+    <meta name="robots" content="index, follow" />
+
+    <!-- CONCEITO: canonical diz ao Google qual é o endereço OFICIAL do
+         site, evitando que http:// e https:// disputem o mesmo ranking. -->
+    <link rel="canonical" href="https://cadman-seguranca.netlify.app/" />
+
+    <!-- Pinta a barra do navegador no celular (combina com o tema escuro) -->
+    <meta name="theme-color" content="#0d0d0d" />
+
+    <!-- ===== OPEN GRAPH: o "cartão" que aparece ao compartilhar o link
+         no WhatsApp, Instagram ou LinkedIn (título + descrição + capa).
+         O arquivo og-image.png (1200x630px) criaremos em outro passo. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://cadman-seguranca.netlify.app/" />
+    <meta property="og:site_name" content="CADMAN Gestão & Serviços" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content="CADMAN — Segurança para Eventos em Porto Alegre" />
+    <meta
+      property="og:description"
+      content="Segurança para eventos e executiva em Porto Alegre/RS. Peça seu orçamento pelo WhatsApp."
+    />
+    <meta property="og:image" content="https://cadman-seguranca.netlify.app/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Favicon: ícone da aba do navegador (arquivo criaremos depois) -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- ===== DADOS ESTRUTURADOS (JSON-LD) =====
+     O QUE FAZ: "cartão de visita" da empresa para o Google.
+     NÃO pode ter comentários dentro (precisa ser JSON puro) —
+     por isso os comentários ficam aqui fora, no HTML.
+     Dados REAIS: telefone, e-mail, Instagram, fundação (08/11/2023),
+     gestor Fabiano Freitas e os 8 serviços das capturas de tela. -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      "name": "CADMAN Gestão & Serviços",
+      "slogan": "Entregamos segurança, confiança e a certeza de um trabalho bem-feito.",
+      "description": "Empresa especializada em segurança privada e serviços para eventos: portaria, recepção, orientador, copeiro, bombeiro civil, bartender, garçom e limpeza de eventos.",
+      "url": "https://cadman-seguranca.netlify.app/",
+      "image": "https://cadman-seguranca.netlify.app/og-image.png",
+      "telephone": "+55-51-99287-8887",
+      "email": "cadmansuaempresa@gmail.com",
+      "foundingDate": "2023-11-08",
+      "founder": {
+        "@type": "Person",
+        "name": "Fabiano Freitas",
+        "jobTitle": "Gestor"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Porto Alegre",
+        "addressRegion": "RS",
+        "addressCountry": "BR"
+      },
+      "areaServed": "Porto Alegre e região metropolitana",
+      "sameAs": [
+        "https://www.instagram.com/cadmanseguranca/"
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Serviços CADMAN",
+        "itemListElement": [
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Segurança" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Recepção" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Orientador" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Copeiro" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Bombeiro Civil" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Bartender" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Garçom" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Limpeza de Eventos" } }
+        ]
+      }
+    }
+    </script>
 
     <!-- ===== FONTES DO DESIGN SYSTEM (Google Fonts) =====
          Oswald -> títulos | Inter -> textos | Barlow Condensed -> rótulos -->
